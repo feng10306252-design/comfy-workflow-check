@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfy-workflow-check"
+version = "0.1.0"
+description = "Offline ComfyUI workflow and MiniMax H3 static preflight"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["comfyui", "workflow", "static-analysis", "minimax", "video"]
+
+[project.scripts]
+comfy-workflow-check = "comfy_workflow_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["comfy_workflow_check*"]
