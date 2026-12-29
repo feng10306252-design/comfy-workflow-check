@@ -1,0 +1,100 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "synthetic-still.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "synthetic-motion.mp4"
+    }
+  },
+  "3": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": "synthetic-ambience.wav"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "placeholder.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "width": 960,
+      "height": 544,
+      "length": 243,
+      "prompt": "Use <Picture 1> for the color of the paper boat. Follow <Video 1> for the motion of its reflection. The soundtrack is <Audio 1>; blend the ambience of <Audio 2>.",
+      "ref_images": {
+        "ref_image_0": [
+          "1",
+          0
+        ]
+      },
+      "ref_videos": {
+        "ref_video_0": [
+          "3",
+          0
+        ]
+      },
+      "ref_video_audios": {
+        "ref_video_audio_0": [
+          "3",
+          1
+        ]
+      },
+      "ref_audios": {
+        "ref_audio_0": [
+          "4",
+          0
+        ]
+      }
+    }
+  },
+  "7": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "placeholder.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "6",
+        0
+      ],
+      "latent": [
+        "6",
+        1
+      ],
+      "vae": [
+        "7",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "frame_idx": 121
+    }
+  }
+}
